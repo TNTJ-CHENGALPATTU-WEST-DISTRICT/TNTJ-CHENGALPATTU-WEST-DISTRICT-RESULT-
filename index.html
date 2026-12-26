@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#084e39">
+  <meta name="description" content="Official Daruth Thowheed Madrasa examination results portal — Tamil Nadu Thowheed Jamath, Chengalpattu West District.">
+  <meta name="referrer" content="no-referrer">
+  <title>Daruth Thowheed Madrasa | Examination Results</title>
+  <link rel="icon" href="madrasa-logo.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="pdf.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#search-card">Skip to results</a>
+  <div class="topbar"><div class="wrap topbar-content"><span>Official Digital Portal</span><span>Education &amp; Examination</span></div></div>
+  <header class="masthead">
+    <div class="wrap brandbar">
+      <div class="brand">
+        <div class="logo-frame"><img src="madrasa-logo.webp" alt="Daruth Thowheed Madrasa logo"></div>
+        <div class="brand-text"><p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><p class="brand-name">TAMIL NADU THOWHEED JAMATH</p><p class="brand-district">CHENGALPATTU WEST DISTRICT</p><p class="brand-madrasa">DARUTH THOWHEED MADRASA</p></div>
+      </div>
+      <button class="theme-button" type="button" id="theme" aria-label="Switch to dark mode"><span id="theme-icon" aria-hidden="true">◐</span><span id="theme-text">Dark mode</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-intro">
+          <p class="eyebrow"><span class="gold-dot"></span>OFFICIAL EXAMINATION PORTAL</p>
+          <h1 id="hero-title">Madrasa<br>Examination<br><span>Results.</span></h1>
+          <p class="hero-copy">Access your official examination results and download your marksheet using your registered number.</p>
+          <dl class="hero-meta"><div><dt>Academic year</dt><dd id="academic-year">2026–2027</dd></div><div><dt>District</dt><dd>Chengalpattu West</dd></div></dl>
+        </div>
+        <div class="search-card" id="search-card">
+          <div class="search-heading"><span class="search-mark" aria-hidden="true">⌕</span><div><p class="section-kicker">STUDENT SERVICES</p><h2>Examination Results</h2></div></div>
+          <div class="pub-state" id="pub-state" role="status" aria-live="polite"><span id="pub-dot" class="state-dot"></span><span id="pub-text">Checking publication status…</span></div>
+          <p id="pub-note" class="pub-note">Please wait while we check the official result status.</p>
+          <form id="lookup-form" autocomplete="off">
+            <label for="register">Registration Number</label>
+            <input id="register" name="register" type="text" maxlength="40" inputmode="text" spellcheck="false" placeholder="Enter your Register Number" required>
+            <div id="code-field" hidden><label for="access-code">Access Code</label><input id="access-code" name="accessCode" inputmode="text" maxlength="40" type="password" autocomplete="off" placeholder="Enter your access code"></div>
+            <button class="primary" id="lookup-button" type="submit" disabled>SHOW RESULTS <span aria-hidden="true">→</span></button>
+            <p class="help-text">Enter the correct Register Number provided during registration.</p>
+          </form>
+          <p id="lookup-message" class="lookup-message" role="status" aria-live="polite" hidden></p>
+          <button class="link-button" id="refresh" type="button">Refresh publication status</button>
+        </div>
+      </div>
+    </section>
+    <div class="wrap below-hero">
+      <section class="exam-strip" aria-label="Current examinations" id="exam-strip">
+        <div><p class="section-kicker">CURRENT EXAMINATIONS</p><h2 id="exam-strip-title">Madrasa examinations</h2></div>
+        <div id="exam-items" class="exam-items"></div>
+      </section>
+      <section id="results" class="results" hidden aria-live="polite">
+        <div class="result-heading"><div><p class="section-kicker">STUDENT MARKSHEET</p><h2>Your results</h2></div><span class="result-found">✓ RESULT FOUND</span></div>
+        <div id="exam-selection" class="exam-selection" hidden><h3>Select Examination</h3><div id="exam-tabs" class="exam-tabs" role="group" aria-label="Examination"></div><p>Choose an examination to view and download its individual marksheet.</p></div>
+        <p id="exam-pending" class="lookup-message" role="status" hidden>This examination result is not available yet. Please check again later.</p>
+        <article class="marksheet" id="marksheet">
+          <div class="mark-header">
+            <p class="mark-arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <div class="logo-frame mark-logo"><img src="madrasa-logo.webp" alt="Madrasa logo"></div>
+            <p class="mark-tamil" lang="ta">தமிழ்நாடு தவ்ஹீத் ஜமாஅத்</p>
+            <p class="mark-district">CHENGALPATTU WEST DISTRICT</p>
+            <p class="mark-madrasa">DARUTH THOWHEED MADRASA</p>
+            <h3>EXAMINATION MARKSHEET</h3>
+            <p id="mark-exam"></p><p id="mark-session"></p>
+          </div>
+          <dl class="student-grid"><div><dt>Student Name</dt><dd id="student-name"></dd></div><div><dt>Register Number</dt><dd id="student-register"></dd></div><div><dt>Branch</dt><dd id="student-branch"></dd></div><div><dt>Year</dt><dd id="student-year"></dd></div></dl>
+          <table class="marks-table"><thead><tr><th scope="col">Subject</th><th scope="col">Marks Obtained</th><th scope="col">Max. Marks</th></tr></thead><tbody>
+            <tr><th scope="row">Islamic Basic Knowledge <small>(Theory)</small></th><td id="theory"></td><td id="theory-max"></td></tr>
+            <tr><th scope="row">Internal Mark</th><td id="internal"></td><td id="internal-max"></td></tr>
+            <tr class="total-row"><th scope="row">TOTAL MARK</th><td id="total"></td><td id="total-max"></td></tr>
+          </tbody></table>
+          <p id="attendance" class="attendance" hidden></p>
+          <div class="signatures"><div><span></span><strong>District Madarasa Co-ordinator</strong><small>Signature</small></div><div><span></span><strong>District President</strong><small>Signature</small></div></div>
+          <p class="generated-note">This is a computer-generated examination marksheet.</p>
+        </article>
+        <div class="result-actions"><button class="primary download-button" type="button" id="download"><span aria-hidden="true">↓</span> DOWNLOAD MARK SHEET PDF</button><button class="secondary" type="button" id="new-search">Check another result</button></div>
+      </section>
+      <section class="student-info" aria-labelledby="info-title"><p class="section-kicker">STUDENT INFORMATION</p><h2 id="info-title">Examination Portal</h2><div class="info-grid">
+        <article><span class="info-icon" aria-hidden="true">⌕</span><h3>Register Number</h3><p>Use the Register Number assigned to you during the examination registration process.</p></article>
+        <article><span class="info-icon" aria-hidden="true">▤</span><h3>View Your Result</h3><p>Enter your Register Number and select the examination you attended to view your published marks.</p></article>
+        <article><span class="info-icon" aria-hidden="true">↓</span><h3>Download Marksheet</h3><p>Download your examination marksheet in A4 PDF format for your records.</p></article>
+      </div></section>
+    </div>
+  </main>
+  <footer><div class="wrap footer-main"><div class="footer-brand"><div class="logo-frame footer-logo"><img src="madrasa-logo.webp" alt=""></div><div><strong>TAMIL NADU THOWHEED JAMATH</strong><span>CHENGALPATTU WEST DISTRICT</span><span>DARUTH THOWHEED MADRASA</span></div></div><div class="footer-right"><strong>OFFICIAL EXAMINATION RESULTS PORTAL</strong><span id="footer-year">ACADEMIC YEAR 2026–2027</span></div></div><div class="wrap footer-bottom">© <span id="copyright-year">2026</span> Tamil Nadu Thowheed Jamath · Chengalpattu West District</div></footer>
+  <noscript><p class="noscript">Please enable JavaScript to use the result portal.</p></noscript>
+</body>
+</html>
